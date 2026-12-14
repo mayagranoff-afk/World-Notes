@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>World Notes</title>
+  <meta name="theme-color" content="#0f1b2a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="World Notes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="map" aria-label="World map"></div>
+
+  <header class="topbar">
+    <div class="search">
+      <input id="search" type="search" placeholder="Search countries…" autocomplete="off" aria-label="Search countries">
+      <ul id="results" class="results" hidden></ul>
+    </div>
+    <button id="menuBtn" class="iconbtn" aria-label="Menu">☰</button>
+  </header>
+
+  <div id="status" class="status" hidden></div>
+
+  <!-- Country panel -->
+  <section id="panel" class="sheet" hidden aria-live="polite">
+    <div class="grip" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="countryName"></h2>
+      <div class="head-actions">
+        <button id="editBtn" class="pill">Edit</button>
+        <button id="closePanel" class="iconbtn small" aria-label="Close">✕</button>
+      </div>
+    </div>
+    <div id="panelBody" class="sheet-body"></div>
+  </section>
+
+  <!-- Menu / list / settings -->
+  <section id="drawer" class="sheet drawer" hidden>
+    <div class="sheet-head">
+      <div class="tabs">
+        <button class="tab active" data-tab="list">My countries</button>
+        <button class="tab" data-tab="settings">Sync &amp; backup</button>
+      </div>
+      <button id="closeDrawer" class="iconbtn small" aria-label="Close">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div data-pane="list">
+        <p id="listEmpty" class="muted">No notes yet. Tap a country on the map to add some.</p>
+        <ul id="countryList" class="clist"></ul>
+      </div>
+      <div data-pane="settings" hidden>
+        <h3>Save to GitHub</h3>
+        <p class="muted">Fill this in once on each device so your edits are saved into your repo and show up everywhere. Leave it blank and edits are kept on this device only.</p>
+        <label>GitHub username <input id="cfgOwner" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="your-username"></label>
+        <label>Repository name <input id="cfgRepo" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="world-notes"></label>
+        <label>Branch <input id="cfgBranch" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="main"></label>
+        <label>Access token <input id="cfgToken" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…"></label>
+        <div class="row">
+          <button id="saveCfg" class="pill primary">Save &amp; connect</button>
+          <button id="syncNow" class="pill">Sync now</button>
+        </div>
+        <p id="cfgMsg" class="muted"></p>
+
+        <h3>Backup</h3>
+        <div class="row">
+          <button id="exportBtn" class="pill">Download notes (.json)</button>
+          <label class="pill filepill">Import .json<input id="importFile" type="file" accept="application/json,.json" hidden></label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="vendor/leaflet.js"></script>
+  <script src="vendor/topojson-client.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "Japan": {
+    "bullets": [
+      "Example note — tap Edit to change or delete this.",
+      "Capital: Tokyo"
+    ],
+    "sources": [
+      { "title": "CIA World Factbook – Japan", "url": "https://www.cia.gov/the-world-factbook/countries/japan/" }
+    ]
+  }
+}
