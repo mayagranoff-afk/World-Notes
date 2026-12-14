@@ -9,7 +9,7 @@
   const LS_NOTES = 'worldnotes.notes';
   const LS_DIRTY = 'worldnotes.dirty';
   const LS_CFG = 'worldnotes.github';
-  const NOTES_PATH = 'data/notes.json';
+  const NOTES_PATH = 'notes.json';
 
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -158,7 +158,7 @@
   }
 
   async function loadCountries() {
-    const topo = await (await fetch('data/countries.json')).json();
+    const topo = await (await fetch('countries.json')).json();
     const geo = topojson.feature(topo, topo.objects.countries);
     geo.features.forEach(fixDateLine);
     L.geoJSON(geo, {
